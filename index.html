@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#1d3b2d">
+<title>Твой маршрут — тест по спортивному туризму</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--green:#1d3b2d;--olive:#78864c;--cream:#f1ead8;--paper:#fffefa;--ink:#26342c;--line:#ded9c8;--muted:#697568;--red:#984b3c}
+*{box-sizing:border-box}
+body{margin:0;background:#f5f5f2;color:var(--ink);font-family:Montserrat,Arial,sans-serif;line-height:1.65}
+button{font:inherit;cursor:pointer}
+.page{width:min(900px,100%);margin:0 auto;background:var(--cream);min-height:100vh;box-shadow:0 8px 35px #1d3b2d12}
+header{background:var(--green);color:#f8f4e9;padding:22px clamp(22px,6vw,54px);font-size:15px;font-weight:800;letter-spacing:.18em;text-transform:uppercase}
+main{padding:clamp(24px,6vw,58px)}
+.eyebrow{color:var(--olive);font-size:13px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+h1{font-size:clamp(38px,7vw,66px);line-height:1.08;color:var(--green);margin:15px 0 24px;font-weight:800;letter-spacing:-.04em}
+h2{font-size:clamp(25px,4vw,36px);line-height:1.25;color:var(--green);margin:0 0 22px}
+p{margin:0 0 20px}
+.lead{font-size:clamp(18px,2.7vw,25px);line-height:1.65;max-width:760px}
+.button{border:2px solid var(--green);background:var(--green);color:white;border-radius:12px;padding:17px 26px;font-weight:700;min-height:58px;transition:.18s}
+.button:hover{background:#294d39;transform:translateY(-1px)}
+.button.secondary{background:transparent;color:var(--green)}
+.button:disabled{opacity:.42;cursor:not-allowed;transform:none}
+.tags{display:flex;flex-wrap:wrap;gap:12px 24px;margin-top:34px;color:var(--olive);font-weight:700}
+.notice{background:var(--green);color:#e9eddf;padding:25px 28px;margin:48px calc(clamp(24px,6vw,58px)*-1) calc(clamp(24px,6vw,58px)*-1);font-size:14px;line-height:1.8}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:clamp(22px,4vw,36px);box-shadow:0 5px 18px #253b2b08}
+.instruction{font-size:18px;line-height:1.75}
+.progress-meta{display:flex;justify-content:space-between;gap:12px;color:var(--olive);font-weight:700;margin-bottom:12px;font-size:14px}
+.progress{height:9px;background:#ded8c4;border-radius:99px;overflow:hidden;margin-bottom:28px}
+.progress>span{display:block;height:100%;background:var(--olive);width:0;transition:width .2s}
+.question{font-size:clamp(21px,3.2vw,29px);font-weight:800;line-height:1.4;color:var(--green);margin:0 0 26px}
+.answers{display:grid;gap:13px}
+.answer{display:flex;align-items:flex-start;gap:16px;width:100%;text-align:left;background:#fff;border:2px solid var(--line);border-radius:13px;padding:17px 18px;color:var(--ink);line-height:1.55;font-size:16px;transition:.15s}
+.answer:hover{border-color:var(--olive);background:#fbfaf5}
+.answer.selected{border-color:var(--green);background:#edf1e8}
+.letter{flex:0 0 38px;height:38px;border:2px solid var(--olive);border-radius:50%;display:grid;place-items:center;color:var(--olive);font-weight:700}
+.answer.selected .letter{background:var(--green);border-color:var(--green);color:white}
+.nav{display:flex;justify-content:space-between;gap:14px;margin-top:28px}
+.error{color:var(--red);font-weight:700;margin:18px 0 0}
+.result-top{background:var(--green);color:white;border-radius:18px;padding:28px;margin-bottom:24px}
+.result-top .eyebrow{color:#aebc7a}
+.result-name{font-size:clamp(30px,5vw,43px);font-weight:800;line-height:1.2;margin:10px 0}
+.result-sub{color:#e1e8dc;margin:0}
+.score-card{background:white;border:1px solid var(--line);border-radius:16px;padding:25px;margin-bottom:24px}
+.score-title{color:var(--olive);font-size:14px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;margin-bottom:20px}
+.score-row{display:grid;grid-template-columns:minmax(110px,175px) 1fr 28px;gap:12px;align-items:center;margin:15px 0;font-weight:700}
+.track{height:17px;border-radius:99px;background:#eee9da;overflow:hidden}
+.fill{height:100%;background:var(--olive);border-radius:99px}
+.score-row:first-of-type .fill{background:var(--green)}
+.score-number{text-align:right;font-variant-numeric:tabular-nums}
+.descriptions{display:grid;gap:15px}
+.description{background:white;border:1px solid var(--line);border-radius:14px;padding:21px}
+.description h3{margin:0 0 8px;color:var(--green);font-size:19px}
+.description p{margin:0;line-height:1.7}
+.result-note{background:var(--green);color:#e9eddf;padding:24px 28px;margin:45px calc(clamp(24px,6vw,58px)*-1) calc(clamp(24px,6vw,58px)*-1);font-size:14px;line-height:1.8}
+.hidden{display:none!important}
+@media(max-width:560px){header{padding:18px 22px}main{padding:25px 20px}.answer{font-size:15px;padding:14px}.nav .button{padding:14px 17px;min-height:52px}.score-row{grid-template-columns:105px 1fr 22px;gap:8px;font-size:13px}.notice,.result-note{margin-left:-20px;margin-right:-20px;padding:22px 20px}}
+</style>
+</head>
+<body>
+<div class="page">
+<header>Твой маршрут</header>
+<main>
+<section id="home">
+<div class="eyebrow">Тест по спортивному туризму</div>
+<h1>Твой маршрут</h1>
+<p class="lead">Короткий тест поможет Вам понять, какие направления спортивного туризма наиболее близки Вашим интересам: пеший, горный, водный, лыжный туризм или туристские дистанции.</p>
+<button class="button" id="startBtn">Начать тест</button>
+<div class="tags"><span>Пеший туризм</span><span>Горный туризм</span><span>Водный туризм</span><span>Лыжный туризм</span><span>Дистанции</span></div>
+<div class="notice">Результат теста носит рекомендательный характер и помогает определить возможные интересы в спортивном туризме. Он не является объективной оценкой физических, технических или психологических способностей и не заменяет практическую подготовку.</div>
+</section>
+
+<section id="instructions" class="hidden">
+<div class="panel">
+<h2>Инструкция к тесту</h2>
+<div class="instruction">
+<p>Вам предстоит ответить на 18 вопросов, выбирая по одному варианту ответа в каждом.</p>
+<p>Внимательно читайте ситуации и выбирайте тот вариант, который наиболее точно отражает Ваши интересы, предпочтения и предполагаемое поведение.</p>
+<p>В тесте нет правильных или неправильных ответов. Старайтесь отвечать честно, не пытаясь угадать, какой вариант приведёт к определённому результату.</p>
+</div>
+<div class="nav"><button class="button secondary" id="homeBtn">На главную</button><button class="button" id="toQuestionsBtn">Перейти к вопросам</button></div>
+</div>
+</section>
+
+<section id="quiz" class="hidden">
+<div class="progress-meta"><span id="questionCounter">Вопрос 1 из 18</span><span id="answeredCounter">Отвечено: 0</span></div>
+<div class="progress"><span id="progressBar"></span></div>
+<div class="panel">
+<h2 class="question" id="questionText"></h2>
+<div class="answers" id="answers"></div>
+<p class="error hidden" id="errorMsg">Пожалуйста, выберите один из вариантов ответа.</p>
+<div class="nav"><button class="button secondary" id="backBtn">Назад</button><button class="button" id="nextBtn">Далее</button></div>
+</div>
+<div class="notice">Результат теста носит рекомендательный характер и помогает определить возможные интересы в спортивном туризме. Он не является объективной оценкой физических, технических или психологических способностей и не заменяет практическую подготовку.</div>
+</section>
+
+<section id="results" class="hidden">
+<h2>Ваш результат</h2>
+<div class="result-top"><div class="eyebrow" id="resultEyebrow">Основное направление</div><div class="result-name" id="mainResult"></div><p class="result-sub" id="resultPoints"></p></div>
+<div class="score-card"><div class="score-title">Баллы по направлениям</div><div id="scoreRows"></div></div>
+<h2 style="font-size:24px;margin-bottom:16px">О направлениях</h2>
+<div class="descriptions" id="resultDescriptions"></div>
+<div class="nav"><button class="button secondary" id="restartBtn">Пройти тест заново</button></div>
+<div class="result-note">Результат теста носит рекомендательный характер и помогает определить возможные интересы в спортивном туризме. Он не является объективной оценкой физических, технических или психологических способностей и не заменяет практическую подготовку.</div>
+</section>
+</main>
+</div>
+<script>
+const directions = {
+  P:{name:"Пеший туризм",desc:"Пешие маршруты предполагают передвижение по различной местности, преодоление расстояний, ориентирование и организацию походного быта. Это направление сочетает физическую нагрузку, самостоятельность и исследование окружающей среды."},
+  G:{name:"Горный туризм",desc:"Горные маршруты связаны с передвижением по сложному рельефу, оценкой природных условий, специальной подготовкой и внимательным планированием. Важную роль играют осторожность, технические навыки и умение принимать решения."},
+  W:{name:"Водный туризм",desc:"Водный туризм предполагает путешествия по рекам и другим водоёмам с использованием плавсредств. Здесь важны управление плавсредством, координация действий, взаимодействие с командой и оценка условий на воде."},
+  S:{name:"Лыжный туризм",desc:"Лыжные походы проходят в зимних условиях и требуют специальной подготовки, выносливости и умения организовывать быт на маршруте. Важны распределение сил, адаптация к холоду и взаимодействие с группой."},
+  D:{name:"Дистанции",desc:"Дистанции — это направление спортивного туризма, связанное с прохождением технических этапов и препятствий. Важны точность, скорость, координация, работа со специальным оборудованием и выполнение технических действий."}
+};
+const questions = [
+{q:"Если бы у Вас была возможность выбрать формат туристической деятельности, что привлекало бы Вас больше всего?",a:[
+"Продолжительное путешествие с преодолением больших расстояний и самостоятельной организацией быта",
+"Сложный маршрут с разнообразным рельефом, где важны подготовка и оценка условий",
+"Путешествие, в котором основная деятельность связана с управлением плавсредством и движением по водному маршруту",
+"Продолжительное путешествие в зимних условиях, требующее специальной подготовки и умения распределять силы",
+"Соревнование с техническими препятствиями, специальным оборудованием и ограничением времени"]},
+{q:"Представьте, что Вам предстоит несколько дней заниматься одним делом. Какой вариант кажется Вам наиболее комфортным?",a:[
+"Каждый день выполнять большой объём работы в спокойном темпе, постепенно продвигаясь к цели",
+"Работать в непривычных условиях, где приходится учитывать множество обстоятельств",
+"Чередовать периоды активной деятельности с необходимостью восстанавливаться и поддерживать силы",
+"Выполнять разные короткие задачи, требующие концентрации и точности",
+"Работать по общему плану вместе с другими людьми, распределяя обязанности"]},
+{q:"Вам предложили освоить новый сложный навык. Что в этом процессе было бы Вам интереснее всего?",a:[
+"Научиться правильно пользоваться специальным оборудованием и выполнять действия в определённой последовательности",
+"Научиться оценивать обстановку и выбирать безопасный способ выполнения задачи",
+"Научиться координировать свои движения и точно выполнять непривычные действия",
+"Научиться сохранять работоспособность, даже когда освоение навыка требует много времени и повторений",
+"Научиться взаимодействовать с другими участниками, чтобы вместе добиваться результата"]},
+{q:"Во время выполнения задачи обстоятельства неожиданно изменились. Какой вариант действий Вам ближе?",a:[
+"Сначала остановиться, разобраться в изменениях и пересмотреть дальнейший план",
+"Попробовать быстро приспособиться и продолжить работу другим способом",
+"Обсудить ситуацию с остальными участниками и предложить совместное решение",
+"Постараться сохранить прежний план, изменив только то, что действительно необходимо",
+"Если непонятно, как действовать дальше, обратиться за помощью к более опытному человеку"]},
+{q:"Какой вариант распределения обязанностей в группе Вам наиболее комфортен?",a:[
+"У каждого есть своя задача, за которую он отвечает самостоятельно",
+"Все постоянно взаимодействуют и вместе принимают основные решения",
+"Один человек координирует работу, остальные выполняют определённые обязанности",
+"Участники могут самостоятельно выбирать задачи в зависимости от своих возможностей",
+"Я предпочитаю выполнять работу самостоятельно, без постоянной необходимости взаимодействовать с группой"]},
+{q:"Какой характер физической нагрузки Вам интереснее?",a:[
+"Продолжительная нагрузка с относительно равномерным темпом и постепенным накоплением усталости",
+"Чередование продолжительной работы с участками, требующими повышенных усилий",
+"Нагрузка, в которой важны координация движений, равновесие и согласованность действий",
+"Короткие интенсивные отрезки, где важны скорость и способность быстро выполнять задачи",
+"Длительная нагрузка в непривычных условиях, при которой особенно важно правильно распределять силы"]},
+{q:"Представьте, что Вы отправились в продолжительный автономный поход на две недели. Связи и доступа к интернету практически нет. Насколько комфортно Вы будете себя чувствовать?",a:[
+"Мне будет вполне комфортно, отсутствие связи не станет серьёзной проблемой",
+"Первое время будет непривычно, но я смогу адаптироваться",
+"Мне будет сложно, но ради самого путешествия я готов(а) мириться с этим",
+"Постоянное отсутствие связи будет сильно мешать и снижать желание продолжать поход",
+"Я не хотел(а) бы участвовать в таком путешествии"]},
+{q:"Представьте условия продолжительного зимнего маршрута: сильный холод, тяжёлый рюкзак, ограниченные возможности для отдыха. Чтобы сохранять тепло, необходимо поддерживать физическую активность. Как Вы относитесь к такой нагрузке?",a:[
+"Мне интересен такой формат, я готов(а) к продолжительной физической работе в сложных условиях",
+"Смогу справиться, если нагрузка будет грамотно распределена и предусмотрены остановки для отдыха",
+"Сложности меня не пугают, но длительное сочетание холода и физической нагрузки будет серьёзным испытанием",
+"Предпочитаю физическую активность, но не хотел(а) бы надолго оказываться в таких условиях",
+"Такой формат мне совершенно не подходит"]},
+{q:"Вам предстоит провести несколько часов за работой со специальным туристским оборудованием. Нужно разобраться в его устройстве, освоить несколько технических действий и научиться выполнять их без ошибок. Ваша реакция?",a:[
+"Мне интересно разобраться в устройстве и довести выполнение до автоматизма",
+"Мне нравится сама практика, особенно когда постепенно начинаешь выполнять всё быстрее и увереннее",
+"Предпочитаю задачи, где оборудование — лишь средство, а основное внимание уделяется маршруту и окружающей обстановке",
+"Мне интереснее физическое преодоление маршрута, чем работа с техническими устройствами",
+"Такая деятельность быстро наскучит, если в ней мало разнообразия"]},
+{q:"Вы идёте по маршруту, и внезапно выясняется, что привычная дорога дальше не подходит. Навигатор тоже решил, что сегодня он бесполезен. Что Вам ближе?",a:[
+"Достать карту, разобраться в местности и найти другой путь",
+"Предложить несколько вариантов и обсудить их с группой",
+"Постараться определить направление по окружающим объектам и особенностям местности",
+"Подождать решения руководителя и следовать новому плану",
+"Сначала немного растеряться, но затем включиться в поиск решения"]},
+{q:"Представьте: Вам нужно выполнить техническую задачу, где важны точность, последовательность действий и отсутствие спешки. Но рядом уже кто-то закончил и ждёт Вас.",a:[
+"Буду делать в своём темпе: лучше потратить больше времени, чем допустить ошибку",
+"Постараюсь ускориться, сохраняя контроль над действиями",
+"Начну нервничать из-за ожидания, но постараюсь не показывать этого",
+"Мне будет сложно сосредоточиться, если чувствую, что меня торопят",
+"Наоборот, присутствие соревновательного элемента меня подстегнёт"]},
+{q:"Представьте: ночью палатку затопило, вещи и одежда промокли. До конца похода ещё неделя. Как Вы отреагируете?",a:[
+"Буду сильно расстроен(а), но постараюсь собраться и решить, как высушить вещи и продолжить маршрут",
+"Сначала буду злиться на ситуацию, но со временем смирюсь и приспособлюсь",
+"Мне будет очень тяжело морально, и я начну думать о прекращении похода",
+"Сразу займусь тем, чтобы вместе с группой найти решение и по возможности восстановить нормальные условия",
+"Для меня это станет серьёзной проблемой: без сухих вещей продолжать путешествие крайне неприятно"]},
+{q:"В группе возникла ситуация: все ждут, что кто-нибудь возьмёт на себя организацию, но никто не спешит. Что Вы будете делать?",a:[
+"Самостоятельно распределю задачи и предложу план",
+"Начну обсуждение, чтобы каждый высказался и мы договорились",
+"Возьму на себя только ту часть работы, за которую действительно могу отвечать",
+"Буду ждать, пока инициативу проявит кто-то другой",
+"Мне комфортнее работать по уже установленному плану, а не организовывать остальных"]},
+{q:"В лыжном походе Вам предстоит ночное дежурство у печки. Пока остальные участники спят, нужно следить за печью и поддерживать тепло в палатке. Как Вы относитесь к такой обязанности?",a:[
+"Мне даже интересно попробовать: необычный опыт и возможность почувствовать ответственность за комфорт всей группы",
+"Не в восторге от необходимости жертвовать сном, но воспринимаю это как обычную часть лыжного похода",
+"Смогу дежурить, но предпочёл(ла) бы делать это вместе с другим участником",
+"Буду переживать из-за ответственности и боязни не справиться",
+"Ночные дежурства — одна из причин, по которым лыжные походы меня не особенно привлекают"]},
+{q:"Вы готовились к одному маршруту, но из-за изменения условий его пришлось отменить. Вместо него предлагают совершенно другой вариант.",a:[
+"Отлично, новые условия — новый интерес",
+"Немного расстроюсь, но быстро переключусь",
+"Буду сравнивать новый вариант с первоначальным и искать его плюсы",
+"Мне будет сложно принять изменение, особенно если я долго готовился(лась)",
+"Предпочту отказаться, если новый вариант совсем не соответствует моим интересам"]},
+{q:"Представьте, что Вы оказались в ситуации, где остальные участники группы растерялись и не знают, что делать. Как Вы обычно ведёте себя в подобных обстоятельствах?",a:[
+"Стараюсь сохранять спокойствие, оценить ситуацию и предложить последовательные действия",
+"Начинаю искать человека, который лучше разбирается в происходящем",
+"Могу взять инициативу, если понимаю, что именно нужно сделать",
+"Сам(а) могу растеряться, особенно если ситуация неожиданная",
+"Сначала сосредоточусь на том, чтобы разобраться в происходящем, и только потом буду действовать"]},
+{q:"Что из этого скорее всего испортило бы Вам впечатление от туристского мероприятия?",a:[
+"Два дня идти по одному и тому же однообразному маршруту",
+"Постоянно зависеть от решений других людей и не иметь возможности проявить инициативу",
+"Необходимость всё время следить за техническими деталями и точностью выполнения заданий",
+"Отсутствие возможности нормально двигаться и активно заниматься делом",
+"Необходимость постоянно находиться в тесном взаимодействии с большой группой"]},
+{q:"Если бы Вам предложили выбрать одно испытание на целый день, какое Вы бы выбрали?",a:[
+"Пройти длинный маршрут, самостоятельно ориентируясь и преодолевая различные участки местности",
+"Преодолеть сложный горный маршрут, где важны подготовка, осторожность и оценка условий",
+"Пройти водный маршрут, управляя плавсредством и взаимодействуя с командой",
+"Отправиться на продолжительный лыжный маршрут в зимних условиях",
+"Принять участие в туристских соревнованиях с техническими этапами, препятствиями и ограничением времени"]}
+];
+
+// Только перечисленные в техническом задании ответы начисляют баллы.
+// Индекс ответа: 0 = А, 1 = Б, 2 = В, 3 = Г, 4 = Д.
+const scoring = {
+  0:[[ "P",3 ],["G",3],["W",3],["S",3],["D",3]],
+  2:[["D",1],["G",1],["W",1],[["P",1],["S",1]],[]],
+  5:[["P",3],["G",3],["W",3],["D",3],["S",3]],
+  7:[["S",1],["S",1],["S",1],[],[]],
+  8:[["D",1],["D",1],["G",1],["P",1],[]],
+  9:[["P",1],["W",1],[["P",1],["G",1]],[],[]],
+  10:[["D",1],["D",1],[],[],["D",1]],
+  13:[["S",1],["S",1],["S",1],[],[]],
+  17:[["P",3],["G",3],["W",3],["S",3],["D",3]]
+};
+
+let current=0;
+let answers=Array(questions.length).fill(null);
+const $=id=>document.getElementById(id);
+function show(id){["home","instructions","quiz","results"].forEach(x=>$(x).classList.toggle("hidden",x!==id));window.scrollTo({top:0,behavior:"smooth"});}
+function renderQuestion(){
+ const item=questions[current];
+ $("questionCounter").textContent=`Вопрос ${current+1} из ${questions.length}`;
+ $("answeredCounter").textContent=`Отвечено: ${answers.filter(x=>x!==null).length}`;
+ $("progressBar").style.width=`${((current+1)/questions.length)*100}%`;
+ $("questionText").textContent=item.q;
+ $("answers").innerHTML="";
+ item.a.forEach((value,i)=>{
+  const button=document.createElement("button");
+  button.type="button";button.className="answer"+(answers[current]===i?" selected":"");
+  const letter=document.createElement("span");letter.className="letter";letter.textContent=["А","Б","В","Г","Д"][i];
+  const text=document.createElement("span");text.textContent=value;
+  button.append(letter,text);
+  button.addEventListener("click",()=>{answers[current]=i;renderQuestion();});
+  $("answers").append(button);
+ });
+ $("backBtn").disabled=current===0;
+ $("nextBtn").textContent=current===questions.length-1?"Показать результат":"Далее";
+ $("errorMsg").classList.add("hidden");
+}
+function addScore(total,entry){
+ if(!entry)return;
+ if(Array.isArray(entry[0])){
+  entry.forEach(([key,points])=>total[key]+=points);
+ }else{
+  const [key,points]=entry;total[key]+=points;
+ }
+}
+function calculate(){
+ const total={P:0,G:0,W:0,S:0,D:0};
+ answers.forEach((answer,index)=>{if(answer!==null && scoring[index])addScore(total,scoring[index][answer]);});
+ return total;
+}
+function renderResults(){
+ const total=calculate();
+ const order=["P","G","W","S","D"];
+ const max=Math.max(...order.map(k=>total[k]));
+ const ranked=order.filter(k=>total[k]===max);
+ const near=order.filter(k=>total[k]>=max-2);
+ $("mainResult").textContent=ranked.map(k=>directions[k].name).join(" и ");
+ $("resultEyebrow").textContent=ranked.length>1?"Основные направления":"Основное направление";
+ $("resultPoints").textContent=`Набрано баллов: ${max}`;
+ if(near.length>=3){
+  $("resultEyebrow").textContent="Разнообразные интересы";
+  $("mainResult").textContent="Несколько направлений";
+  $("resultPoints").textContent="Результаты близки сразу по нескольким направлениям";
+ }else if(ranked.length===1){
+  const second=order.filter(k=>k!==ranked[0]).sort((a,b)=>total[b]-total[a])[0];
+  if(total[second]>0 && max-total[second]<=2){
+   $("resultPoints").textContent+=` · Дополнительное направление: ${directions[second].name}`;
+  }
+ }
+ $("scoreRows").innerHTML="";
+ order.forEach(k=>{
+  const row=document.createElement("div");row.className="score-row";
+  const name=document.createElement("span");name.textContent=directions[k].name;
+  const track=document.createElement("div");track.className="track";
+  const fill=document.createElement("div");fill.className="fill";fill.style.width=(max===0?0:total[k]/max*100)+"%";track.append(fill);
+  const number=document.createElement("span");number.className="score-number";number.textContent=total[k];
+  row.append(name,track,number);$("scoreRows").append(row);
+ });
+ $("resultDescriptions").innerHTML="";
+ const shown=near.length>=3?near:(ranked.length>1?ranked:order.filter(k=>total[k]>0).sort((a,b)=>total[b]-total[a]).slice(0,2));
+ (shown.length?shown:order).forEach(k=>{
+  const card=document.createElement("article");card.className="description";
+  const title=document.createElement("h3");title.textContent=directions[k].name;
+  const desc=document.createElement("p");desc.textContent=directions[k].desc;
+  card.append(title,desc);$("resultDescriptions").append(card);
+ });
+ show("results");
+}
+$("startBtn").onclick=()=>show("instructions");
+$("homeBtn").onclick=()=>show("home");
+$("toQuestionsBtn").onclick=()=>{current=0;renderQuestion();show("quiz");};
+$("backBtn").onclick=()=>{if(current>0){current--;renderQuestion();}};
+$("nextBtn").onclick=()=>{
+ if(answers[current]===null){$("errorMsg").classList.remove("hidden");return;}
+ if(current<questions.length-1){current++;renderQuestion();}else if(answers.every(x=>x!==null)){renderResults();}
+};
+$("restartBtn").onclick=()=>{answers=Array(questions.length).fill(null);current=0;renderQuestion();show("instructions");};
+</script>
+</body>
+</html>
